@@ -5,13 +5,12 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div id="nav-placeholder"></div>
-    <script>
-        fetch('nav.html')
-            .then(response => response.text())
-            .then(data => document.getElementById('nav-placeholder').innerHTML = data);
-    </script>
-    
+    <nav>
+        <a href="#">Home</a>
+        <a href="https://www.linkedin.com/in/humzahmerchant" target="_blank">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=ocYHB6wAAAAJ&amp;hl=en" target="_blank">Google Scholar</a>
+    </nav>
+
     <div class="content">
         <h1>Hi, my name is Humzah Merchant.</h1>
         <h4>humzahm@uchicago.edu</h4>
@@ -25,6 +24,44 @@
             Currently working on financial world modeling and LLM based forecasting. See <a href="https://frontiertopit.com" target="_blank">https://frontiertopit.com</a>
         </p>
 
+        <h1>Conference Papers</h1>
+        <ul>
+            <li><b>Towards Financial World Modeling</b> - <b>Humzah Merchant,</b> Alec Guthrie, Simon Mahns, Randall Balestriero, Bradford Levy
+            <br>NeurIPS 2026
+            (<a href="https://arxiv.org/pdf/2610.09048v2" target="_blank">Paper</a>)
+            <br>We introduce a trillion-observation financial markets dataset, establish a rigorous evaluation protocol, and
+                systematically study self-supervised encoder training as a foundation for DINO-WM-style financial world models.
+            </li>
+            <li><b>Divergence Decoding: Targeted Unlearning via Auxiliary Models</b> - <b>Humzah Merchant,</b> Bradford Levy
+            <br>ICML 2026
+            (<a href="posters/dd%20poster.png" target="_blank">Poster</a> | <a href="https://arxiv.org/abs/2605.31293" target="_blank">Paper</a>)
+            <br>Motivated by earlier work on addressing look-ahead bias&mdash;which is a special case of unlearning&mdash;applied a method of
+                debiasing logits more broadly to unlearning benchmarks and found that it is state of the art across most of them.
+            </li>
+        </ul>
+
+        <h1>Workshop Papers</h1>
+        <ul>
+            <li><b>A Fast and Effective Solution to the Problem of Look-ahead Bias in LLMs</b>
+                 - <b>Humzah Merchant,</b> Bradford Levy
+            <br><b>Best Poster Award</b> at NeurIPS 2025 Workshop: Generative AI in Finance
+            (<a href="posters/fast_and_effective.pdf" target="_blank">Poster</a> | <a href="https://arxiv.org/abs/2512.06607" target="_blank">Paper</a>)
+            <br>Drew on product of experts and importance sampling to develop a method for reducing and/or eliminating look-ahead
+                bias in LLMs. Demonstrated its efficacy across a variety of finance-specific tasks.
+            </li>
+            <li><b>Forecasting With LLMs: Improved Generalization Through Feature Steering</b> - <b>Humzah Merchant,</b> Bradford Levy
+            <br>ICML 2026 Workshop: Forecasting as a New Frontier of Intelligence
+            (<a href="posters/forecasting%202026%20poster.png" target="_blank">Poster</a> | <a href="https://arxiv.org/abs/2606.27199" target="_blank">Paper</a>)
+            <br>Amplifying features associated with time-awareness in LLMs can reduce reliance on information from after a cutoff
+                specified at inference-time.
+            </li>
+            <li><b>Optimizing Pre-Training of Tabular Foundation Models by Shaping Geometry</b> - <b>Humzah Merchant,</b> Sriniketh Vangaru, Randall Balestriero
+            <br>ICML 2026 Workshop: Foundation Models for Structured Data
+            (<a href="posters/fmsd%202026%20poster.PNG" target="_blank">Poster</a>)
+            <br>TFMs motivate well-distributed intermediate embeddings; although supervised pretraining does not naturally produce
+                them, explicitly shaping early-layer geometry improves classification performance.
+            </li>
+        </ul>
     </div>
 </body>
 </html>
