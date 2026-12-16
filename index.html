@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Humzah Merchant</title>
     <meta name="description" content="Humzah Merchant — PhD student at Brown Computer Science working on financial world modeling and LLM-based forecasting.">
+    <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -16,7 +17,7 @@
             <a href="#" class="brand">Humzah Merchant</a>
             <nav>
                 <a href="#about">About</a>
-                <a href="#publications">Publications</a>
+                <a href="#research">Research</a>
             </nav>
         </div>
     </header>
@@ -31,8 +32,7 @@
                     I'm a PhD student at Brown Computer Science co-advised by
                     <a href="https://galilai-group.github.io" target="_blank" rel="noopener">Randall Balestriero</a> and
                     <a href="https://www.bradfordlynch.com/" target="_blank" rel="noopener">Bradford Levy</a>.
-                    I currently work on financial world modeling and LLM-based forecasting. See
-                    <a href="https://frontiertopit.com" target="_blank" rel="noopener">frontiertopit.com</a>.
+                    I currently work on financial world modeling and LLM-based forecasting.
                 </p>
                 <div class="links">
                     <a class="pill" href="mailto:humzah_merchant@brown.edu">Email</a>
@@ -43,80 +43,120 @@
             </div>
         </section>
 
-        <section id="publications">
-            <h2>Conference Papers</h2>
+        <section id="research">
+            <h2>Selected Papers</h2>
 
-            <article class="pub">
-                <div class="venue">NeurIPS 2026</div>
+            <!-- Towards Financial World Modeling -->
+            <article class="pub reveal">
                 <div class="pub-body">
+                    <div class="tags"><span class="tag">NeurIPS 2026</span></div>
                     <h3>Towards Financial World Modeling</h3>
                     <p class="authors"><strong>Humzah Merchant</strong>, Alec Guthrie, Simon Mahns, Randall Balestriero, Bradford Levy</p>
                     <p class="abstract">We introduce a trillion-observation financial markets dataset, establish a rigorous evaluation protocol, and
                         systematically study self-supervised encoder training as a foundation for DINO-WM-style financial world models.</p>
                     <div class="actions">
                         <a href="https://arxiv.org/pdf/2610.09048v2" target="_blank" rel="noopener">Paper</a>
-                        <a href="posters/tfwm%20poster%20v2.png" target="_blank" rel="noopener">Poster</a>
                     </div>
+                </div>
+                <div class="posters">
+                    <a class="poster" href="posters/tfwm%20poster%20v2.png" data-caption="Towards Financial World Modeling &middot; NeurIPS 2026">
+                        <img src="posters/thumbs/tfwm.jpg" alt="Poster: Towards Financial World Modeling" loading="lazy" width="720" height="540">
+                        <span class="poster-label">View poster</span>
+                    </a>
                 </div>
             </article>
 
-            <article class="pub">
-                <div class="venue">ICML 2026</div>
+            <!-- Frontier to Point-in-Time Models -->
+            <section class="group reveal" aria-labelledby="pit-title">
+                <div class="group-head">
+                    <div class="tags"><span class="tag tag-project">Research Program</span></div>
+                    <h3 id="pit-title">Frontier to Point-in-Time Models</h3>
+                    <p class="abstract">A framework for reliably backtesting frontier LLMs with historical knowledge cutoffs. It converts
+                        Qwen 3.5 27B into a 2015 point-in-time model and provides production-ready inference code.</p>
+                    <p class="group-sub">Related publications</p>
+                </div>
+
+                <article class="pub pub-nested reveal">
+                    <div class="pub-body">
+                        <div class="tags">
+                            <span class="tag">ICML 2026</span>
+                            <span class="tag tag-ws">NeurIPS 2025 Workshop</span>
+                            <span class="award">Best Poster Award</span>
+                        </div>
+                        <h4>Divergence Decoding: Inference-Time Unlearning via Auxiliary Models</h4>
+                        <p class="authors"><strong>Humzah Merchant</strong>, Bradford Levy</p>
+                        <p class="abstract">Uses two auxiliary models for unlearning at inference time, motivated by problems where the
+                            unlearning set is large relative to the inference requirements; state of the art on Q&amp;A unlearning and scaling.
+                            The NeurIPS 2025 GenAI in Finance workshop version applies it to removing look-ahead bias in LLMs.</p>
+                        <div class="actions">
+                            <a href="https://arxiv.org/abs/2605.31293" target="_blank" rel="noopener">Paper</a>
+                            <a href="https://arxiv.org/abs/2512.06607" target="_blank" rel="noopener">Workshop Paper</a>
+                        </div>
+                    </div>
+                    <div class="posters posters-stack">
+                        <a class="poster" href="posters/dd%20poster.png" data-caption="Divergence Decoding &middot; ICML 2026">
+                            <img src="posters/thumbs/dd.jpg" alt="Poster: Divergence Decoding, ICML 2026" loading="lazy" width="720" height="389">
+                            <span class="poster-label">ICML 2026</span>
+                        </a>
+                        <a class="poster" href="posters/fast_and_effective.png" data-caption="A Fast and Effective Solution to the Problem of Look-ahead Bias in LLMs &middot; NeurIPS 2025 Workshop (Best Poster Award)">
+                            <img src="posters/thumbs/fast_and_effective.jpg" alt="Poster: A Fast and Effective Solution to the Problem of Look-ahead Bias in LLMs" loading="lazy" width="480" height="720">
+                            <span class="poster-label">NeurIPS 2025</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="pub pub-nested reveal">
+                    <div class="pub-body">
+                        <div class="tags"><span class="tag tag-ws">ICML 2026 Workshop</span></div>
+                        <h4>Forecasting With LLMs: Improved Generalization Through Feature Steering</h4>
+                        <p class="authors"><strong>Humzah Merchant</strong>, Bradford Levy</p>
+                        <p class="meta">Forecasting as a New Frontier of Intelligence</p>
+                        <p class="abstract">Identifies and steers sparse-autoencoder features associated with &lsquo;time-aware reasoning&rsquo; to
+                            reduce look-ahead bias in historical forecasts, using prediction market data.</p>
+                        <div class="actions">
+                            <a href="https://arxiv.org/abs/2606.27199" target="_blank" rel="noopener">Paper</a>
+                        </div>
+                    </div>
+                    <div class="posters">
+                        <a class="poster" href="posters/forecasting%202026%20poster.png" data-caption="Forecasting With LLMs: Improved Generalization Through Feature Steering &middot; ICML 2026 Workshop">
+                            <img src="posters/thumbs/forecasting.jpg" alt="Poster: Forecasting With LLMs" loading="lazy" width="480" height="720">
+                            <span class="poster-label">View poster</span>
+                        </a>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Scaling Past Memorization -->
+            <article class="pub reveal">
                 <div class="pub-body">
-                    <h3>Divergence Decoding: Targeted Unlearning via Auxiliary Models</h3>
-                    <p class="authors"><strong>Humzah Merchant</strong>, Bradford Levy</p>
-                    <p class="abstract">Motivated by earlier work on addressing look-ahead bias&mdash;which is a special case of unlearning&mdash;applied a method of
-                        debiasing logits more broadly to unlearning benchmarks and found that it is state of the art across most of them.</p>
+                    <div class="tags"><span class="tag tag-ws">Preprint</span></div>
+                    <h3>Scaling Past Memorization</h3>
+                    <p class="authors">Bradford Levy, <strong>Humzah Merchant</strong></p>
+                    <p class="abstract">Evaluates look-ahead bias and memorization in LLMs with higher tokens-to-parameter ratios and more
+                        RL/reasoning.</p>
                     <div class="actions">
-                        <a href="https://arxiv.org/abs/2605.31293" target="_blank" rel="noopener">Paper</a>
-                        <a href="posters/dd%20poster.png" target="_blank" rel="noopener">Poster</a>
+                        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7775478" target="_blank" rel="noopener">SSRN</a>
+                        <a href="https://arxiv.org/abs/2612.03106" target="_blank" rel="noopener">arXiv</a>
                     </div>
                 </div>
             </article>
 
-            <h2>Workshop Papers</h2>
+            <h2>Other Workshop Papers</h2>
 
-            <article class="pub">
-                <div class="venue">NeurIPS 2025<span>Workshop</span></div>
+            <article class="pub reveal">
                 <div class="pub-body">
-                    <h3>A Fast and Effective Solution to the Problem of Look-ahead Bias in LLMs</h3>
-                    <p class="authors"><strong>Humzah Merchant</strong>, Bradford Levy</p>
-                    <p class="meta"><span class="award">Best Poster Award</span> Generative AI in Finance</p>
-                    <p class="abstract">Drew on product of experts and importance sampling to develop a method for reducing and/or eliminating look-ahead
-                        bias in LLMs. Demonstrated its efficacy across a variety of finance-specific tasks.</p>
-                    <div class="actions">
-                        <a href="https://arxiv.org/abs/2512.06607" target="_blank" rel="noopener">Paper</a>
-                        <a href="posters/fast_and_effective.pdf" target="_blank" rel="noopener">Poster</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="pub">
-                <div class="venue">ICML 2026<span>Workshop</span></div>
-                <div class="pub-body">
-                    <h3>Forecasting With LLMs: Improved Generalization Through Feature Steering</h3>
-                    <p class="authors"><strong>Humzah Merchant</strong>, Bradford Levy</p>
-                    <p class="meta">Forecasting as a New Frontier of Intelligence</p>
-                    <p class="abstract">Amplifying features associated with time-awareness in LLMs can reduce reliance on information from after a cutoff
-                        specified at inference-time.</p>
-                    <div class="actions">
-                        <a href="https://arxiv.org/abs/2606.27199" target="_blank" rel="noopener">Paper</a>
-                        <a href="posters/forecasting%202026%20poster.png" target="_blank" rel="noopener">Poster</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="pub">
-                <div class="venue">ICML 2026<span>Workshop</span></div>
-                <div class="pub-body">
+                    <div class="tags"><span class="tag tag-ws">ICML 2026 Workshop</span></div>
                     <h3>Optimizing Pre-Training of Tabular Foundation Models by Shaping Geometry</h3>
                     <p class="authors"><strong>Humzah Merchant</strong>, Sriniketh Vangaru, Randall Balestriero</p>
                     <p class="meta">Foundation Models for Structured Data</p>
                     <p class="abstract">TFMs motivate well-distributed intermediate embeddings; although supervised pretraining does not naturally produce
                         them, explicitly shaping early-layer geometry improves classification performance.</p>
-                    <div class="actions">
-                        <a href="posters/fmsd%202026%20poster.PNG" target="_blank" rel="noopener">Poster</a>
-                    </div>
+                </div>
+                <div class="posters">
+                    <a class="poster" href="posters/fmsd%202026%20poster.PNG" data-caption="Optimizing Pre-Training of Tabular Foundation Models by Shaping Geometry &middot; ICML 2026 Workshop">
+                        <img src="posters/thumbs/fmsd.jpg" alt="Poster: Optimizing Pre-Training of Tabular Foundation Models" loading="lazy" width="480" height="720">
+                        <span class="poster-label">View poster</span>
+                    </a>
                 </div>
             </article>
         </section>
@@ -125,5 +165,104 @@
     <footer>
         &copy; 2026 Humzah Merchant
     </footer>
+
+    <!-- Poster lightbox -->
+    <dialog id="lightbox" class="lightbox" aria-label="Poster viewer">
+        <div class="lb-bar">
+            <p class="lb-caption" id="lb-caption"></p>
+            <div class="lb-controls">
+                <a class="lb-btn" id="lb-open" href="#" target="_blank" rel="noopener" title="Open full resolution in new tab">Full size &#8599;</a>
+                <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close">&times;</button>
+            </div>
+        </div>
+        <div class="lb-stage" id="lb-stage">
+            <img id="lb-img" alt="">
+        </div>
+        <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous poster">&#8249;</button>
+        <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next poster">&#8250;</button>
+        <p class="lb-hint">Click poster to zoom &middot; Esc to close &middot; &larr; &rarr; to browse</p>
+    </dialog>
+
+    <script>
+    (function () {
+        // Fade-in on scroll
+        var items = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+            items.forEach(function (el) { io.observe(el); });
+        } else {
+            items.forEach(function (el) { el.classList.add('in'); });
+        }
+
+        // Lightbox
+        var dlg = document.getElementById('lightbox');
+        if (!dlg || typeof dlg.showModal !== 'function') return; // fall back to plain links
+        var posters = Array.prototype.slice.call(document.querySelectorAll('a.poster'));
+        var img = document.getElementById('lb-img');
+        var cap = document.getElementById('lb-caption');
+        var open = document.getElementById('lb-open');
+        var stage = document.getElementById('lb-stage');
+        var idx = 0;
+
+        function show(i) {
+            idx = (i + posters.length) % posters.length;
+            var a = posters[idx];
+            stage.classList.remove('zoomed');
+            dlg.classList.add('loading');
+            img.onload = function () { dlg.classList.remove('loading'); };
+            img.src = a.querySelector('img').src;          // instant low-res placeholder
+            var full = new Image();
+            full.onload = function () { if (posters[idx] === a) { img.src = full.src; dlg.classList.remove('loading'); } };
+            full.src = a.getAttribute('href');
+            img.alt = a.querySelector('img').alt;
+            cap.innerHTML = a.getAttribute('data-caption') || '';
+            open.href = a.getAttribute('href');
+        }
+
+        posters.forEach(function (a, i) {
+            a.addEventListener('click', function (ev) {
+                if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+                ev.preventDefault();
+                show(i);
+                dlg.showModal();
+                document.body.classList.add('lb-open');
+            });
+        });
+
+        function close() { dlg.close(); }
+        dlg.addEventListener('close', function () { document.body.classList.remove('lb-open'); img.removeAttribute('src'); });
+        document.getElementById('lb-close').addEventListener('click', close);
+        document.getElementById('lb-prev').addEventListener('click', function () { show(idx - 1); });
+        document.getElementById('lb-next').addEventListener('click', function () { show(idx + 1); });
+
+        // Click backdrop / empty stage closes; click image toggles zoom
+        stage.addEventListener('click', function (ev) {
+            if (ev.target === img) {
+                var zoomed = stage.classList.toggle('zoomed');
+                if (zoomed) {
+                    var r = img.getBoundingClientRect();
+                    var fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
+                    requestAnimationFrame(function () {
+                        stage.scrollLeft = fx * stage.scrollWidth - stage.clientWidth / 2;
+                        stage.scrollTop = fy * stage.scrollHeight - stage.clientHeight / 2;
+                    });
+                }
+            } else if (!stage.classList.contains('zoomed')) {
+                close();
+            }
+        });
+        dlg.addEventListener('click', function (ev) { if (ev.target === dlg) close(); });
+
+        document.addEventListener('keydown', function (ev) {
+            if (!dlg.open) return;
+            if (ev.key === 'ArrowRight') show(idx + 1);
+            else if (ev.key === 'ArrowLeft') show(idx - 1);
+        });
+    })();
+    </script>
 </body>
 </html>
