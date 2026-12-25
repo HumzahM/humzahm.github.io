@@ -190,6 +190,7 @@ h2 {
 .pub h4 { font-size: 17px; }
 .authors { margin: 0 0 4px; color: var(--muted); font-size: 15px; }
 .authors strong { color: var(--text); font-weight: 600; }
+.authors sup { font-size: .75em; line-height: 0; }
 .meta { margin: 0 0 4px; font-size: 14px; color: var(--muted); font-style: italic; }
 .abstract { margin: 10px 0 14px; font-size: 15px; }
 
