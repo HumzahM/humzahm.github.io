@@ -290,6 +290,7 @@ h2 {
     line-height: 1.25;
 }
 .group-head .abstract { margin: 8px 0 18px; max-width: 64ch; }
+.group-head .actions { margin-bottom: 22px; }
 .group-sub {
     margin: 0 0 12px;
     font-size: 12px;
