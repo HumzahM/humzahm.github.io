@@ -233,6 +233,7 @@ h2 {
     box-shadow: var(--shadow);
     transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s;
 }
+.poster-video { cursor: pointer; }
 .poster img {
     display: block;
     width: 100%;
@@ -398,6 +399,14 @@ h2 {
     background: #fff;
     transition: opacity .2s;
 }
+.lb-stage video {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+    box-shadow: 0 10px 50px rgba(0,0,0,.5);
+    background: #000;
+}
+.lightbox.is-video .lb-hint { display: none; }
 .lightbox.loading .lb-stage img { opacity: .85; }
 .lb-stage.zoomed { display: block; padding: 0; }
 .lb-stage.zoomed img {

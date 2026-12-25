@@ -38,6 +38,7 @@
                     <a class="pill" href="mailto:humzah_merchant@brown.edu">Email</a>
                     <a class="pill" href="https://scholar.google.com/citations?user=ocYHB6wAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
                     <a class="pill" href="https://www.linkedin.com/in/humzahmerchant" target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="pill" href="https://x.com/HumzahMerchant1/" target="_blank" rel="noopener">X</a>
                 </div>
                 <p class="email">humzah_merchant@brown.edu</p>
             </div>
@@ -45,6 +46,28 @@
 
         <section id="research">
             <h2>Selected Papers</h2>
+
+            <!-- Learning to Trade Efficiently -->
+            <article class="pub reveal">
+                <div class="pub-body">
+                    <div class="tags"><span class="tag tag-ws">Preprint</span></div>
+                    <h3>Learning to Trade Efficiently with Financial World Models</h3>
+                    <p class="authors"><strong>Humzah Merchant</strong>, Bradford Levy, Randall Balestriero</p>
+                    <p class="abstract">Introduces LeJEPA-WM, a financial world model paired with a lightweight policy head. Over ten years of
+                        backtesting, it achieves higher out-of-sample Sharpe ratios net of transaction costs than direct supervision, at a
+                        fraction of the training compute.</p>
+                    <div class="actions">
+                        <a href="https://arxiv.org/abs/2612.41421" target="_blank" rel="noopener">Paper</a>
+                        <a href="https://fin-ai-lab.github.io/learning_efficiently_website/" target="_blank" rel="noopener">Project Page</a>
+                    </div>
+                </div>
+                <div class="posters">
+                    <a class="poster poster-video" href="posters/learning_to_trade_teaser.mp4" data-video data-caption="Learning to Trade Efficiently with Financial World Models &middot; Teaser video">
+                        <img src="posters/thumbs/learning_to_trade.jpg" alt="Teaser video: Learning to Trade Efficiently with Financial World Models" loading="lazy" width="720" height="405">
+                        <span class="poster-label">&#9654;&#xFE0E; Watch teaser</span>
+                    </a>
+                </div>
+            </article>
 
             <!-- Towards Financial World Modeling -->
             <article class="pub reveal">
@@ -180,6 +203,7 @@
         </div>
         <div class="lb-stage" id="lb-stage">
             <img id="lb-img" alt="">
+            <video id="lb-video" controls playsinline preload="metadata" hidden></video>
         </div>
         <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous poster">&#8249;</button>
         <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next poster">&#8250;</button>
@@ -206,15 +230,38 @@
         if (!dlg || typeof dlg.showModal !== 'function') return; // fall back to plain links
         var posters = Array.prototype.slice.call(document.querySelectorAll('a.poster'));
         var img = document.getElementById('lb-img');
+        var video = document.getElementById('lb-video');
         var cap = document.getElementById('lb-caption');
         var open = document.getElementById('lb-open');
         var stage = document.getElementById('lb-stage');
         var idx = 0;
 
+        function stopVideo() {
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+        }
+
         function show(i) {
             idx = (i + posters.length) % posters.length;
             var a = posters[idx];
+            var isVideo = a.hasAttribute('data-video');
             stage.classList.remove('zoomed');
+            stopVideo();
+            dlg.classList.toggle('is-video', isVideo);
+            img.hidden = isVideo;
+            video.hidden = !isVideo;
+            cap.innerHTML = a.getAttribute('data-caption') || '';
+            open.href = a.getAttribute('href');
+            if (isVideo) {
+                dlg.classList.remove('loading');
+                video.poster = a.querySelector('img').src;
+                video.setAttribute('aria-label', a.querySelector('img').alt);
+                video.src = a.getAttribute('href');
+                var playing = video.play();
+                if (playing) playing.catch(function () {});  // autoplay blocked: controls still work
+                return;
+            }
             dlg.classList.add('loading');
             img.onload = function () { dlg.classList.remove('loading'); };
             img.src = a.querySelector('img').src;          // instant low-res placeholder
@@ -222,8 +269,6 @@
             full.onload = function () { if (posters[idx] === a) { img.src = full.src; dlg.classList.remove('loading'); } };
             full.src = a.getAttribute('href');
             img.alt = a.querySelector('img').alt;
-            cap.innerHTML = a.getAttribute('data-caption') || '';
-            open.href = a.getAttribute('href');
         }
 
         posters.forEach(function (a, i) {
@@ -237,13 +282,14 @@
         });
 
         function close() { dlg.close(); }
-        dlg.addEventListener('close', function () { document.body.classList.remove('lb-open'); img.removeAttribute('src'); });
+        dlg.addEventListener('close', function () { document.body.classList.remove('lb-open'); img.removeAttribute('src'); stopVideo(); });
         document.getElementById('lb-close').addEventListener('click', close);
         document.getElementById('lb-prev').addEventListener('click', function () { show(idx - 1); });
         document.getElementById('lb-next').addEventListener('click', function () { show(idx + 1); });
 
         // Click backdrop / empty stage closes; click image toggles zoom
         stage.addEventListener('click', function (ev) {
+            if (ev.target === video) return;
             if (ev.target === img) {
                 var zoomed = stage.classList.toggle('zoomed');
                 if (zoomed) {
@@ -261,7 +307,7 @@
         dlg.addEventListener('click', function (ev) { if (ev.target === dlg) close(); });
 
         document.addEventListener('keydown', function (ev) {
-            if (!dlg.open) return;
+            if (!dlg.open || ev.target === video) return;  // let the video use arrow keys to seek
             if (ev.key === 'ArrowRight') show(idx + 1);
             else if (ev.key === 'ArrowLeft') show(idx - 1);
         });
